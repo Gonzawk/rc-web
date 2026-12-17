@@ -1,11 +1,12 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useLayoutEffect, useState } from 'react'
 
 const ThemeContext = createContext(null)
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => { const saved=localStorage.getItem('rc-repuestos-y-accesorios-theme'); return saved==='dark'||saved==='light'?saved:'light' })
 
-  useEffect(() => {
+  // Aplica ambos tokens y los controles nativos antes de pintar el cambio de tema.
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
     localStorage.setItem('rc-repuestos-y-accesorios-theme', theme)

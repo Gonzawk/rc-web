@@ -1,3 +1,4 @@
+import { usePageSeo } from '../components/RouteSeo'
 import ShareProductLink from '../components/ShareProductLink'
 import {useEffect,useMemo,useState} from 'react'
 import {Link,useParams} from 'react-router-dom'
@@ -14,9 +15,11 @@ const swatchStyle=v=>({background:v.colorHex||'#d5d9de'})
 export default function ProductDetailPage(){
  const{slug}=useParams();const{data,loading,catalogState,catalogError,retryPublicCatalog,addToCart,ensurePublicProduct}=useAppData();const[selectedId,setSelectedId]=useState(null);const[added,setAdded]=useState(false);const[quantity,setQuantity]=useState(1)
  useEffect(()=>{window.scrollTo({top:0,left:0,behavior:'auto'});setSelectedId(null);setAdded(false);setQuantity(1)},[slug])
- const [remote,setRemote]=useState(null);const [fetching,setFetching]=useState(true);const [fetchError,setFetchError]=useState('');
- useEffect(()=>{let live=true;setFetching(true);setFetchError('');setRemote(null);apiCatalogRepository.publicDetail(slug).then(p=>{if(live){setRemote(p);ensurePublicProduct(p)}}).catch(e=>{if(live)setFetchError(e.status===404?'Producto no encontrado':e.message)}).finally(()=>{if(live)setFetching(false)});return()=>{live=false}},[slug,ensurePublicProduct]);
+ const [remote,setRemote]=useState(null);const [fetching,setFetching]=useState(true);const [fetchError,setFetchError]=useState('');const [notFoundSlug,setNotFoundSlug]=useState(null);
+ useEffect(()=>{let live=true;setFetching(true);setFetchError('');setNotFoundSlug(null);setRemote(null);apiCatalogRepository.publicDetail(slug).then(p=>{if(live){setRemote(p);ensurePublicProduct(p)}}).catch(e=>{if(live){setFetchError(e.status===404?'Producto no encontrado':e.message);if(e.status===404)setNotFoundSlug(slug)}}).finally(()=>{if(live)setFetching(false)});return()=>{live=false}},[slug,ensurePublicProduct]);
  const product=remote;
+ const seoProduct = remote && [remote.slug, remote.id].some(value => String(value||'').toLowerCase() === String(slug).toLowerCase()) ? remote : null
+ usePageSeo({ product: seoProduct, notFound: notFoundSlug === slug, showPrices: !loading && catalogState === 'ready' && Boolean(data?.settings?.showPrices) })
  const variants=useMemo(()=>product?.variants?.filter(v=>v.active!==false&&v.available!==false)||[],[product]);const selected=variants.find(v=>v.id===selectedId)||variants.find(v=>v.isDefault)||variants[0]
  if(loading||fetching)return <div className="screen-loader">Cargando producto…</div>
  if(fetchError)return <section className="surface-section"><div className="container"><h1>No se pudo cargar el producto</h1><p>{fetchError}</p><Link to="/catalogo">Volver al catálogo</Link></div></section>

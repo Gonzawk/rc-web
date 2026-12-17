@@ -31,9 +31,10 @@ import AdminStatisticsPage from './pages/admin/AdminStatisticsPage'
 import AdminSettingsPage from './pages/admin/AdminSettingsPage'
 import AdminWebContentPage from './pages/admin/AdminWebContentPage'
 import NotFoundPage from './pages/NotFoundPage'
+import RouteSeo from './components/RouteSeo'
 import { ADMIN_LOGIN_PATH } from './config/admin'
 
-export default function App(){return <ThemeProvider><AppDataProvider><BrowserRouter><Routes>
+export default function App(){return <ThemeProvider><AppDataProvider><BrowserRouter><RouteSeo/><Routes>
   <Route element={<PublicLayout/>}>
     <Route path="/" element={<HomePage/>}/>
     <Route path="/motos" element={<MotoModelsPage/>}/><Route path="/motos/:slug" element={<StorePage/>}/><Route path="/catalogo" element={<StorePage/>}/><Route path="/store" element={<StorePage/>}/>

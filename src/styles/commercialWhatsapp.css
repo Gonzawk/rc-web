@@ -1,0 +1,59 @@
+/* Estilos aislados para ambos temas. No modifica el diseño del PDF. */
+.commercial-pdf-buttons .btn.commercial-wa-trigger{
+  flex:1 1 100%;background:#087765;color:#fff;border-color:#087765;font-weight:700;
+}
+.commercial-pdf-buttons .btn.commercial-wa-trigger:not(:disabled):hover{background:#065f50;color:#fff;border-color:#065f50}
+.pos-sale-detail>.commercial-pdf-actions .commercial-pdf-buttons .btn.commercial-wa-trigger{flex:0 1 auto}
+.commercial-share-dialog{
+  position:fixed;inset:0;margin:auto;padding:0;width:min(100% - 28px,540px);
+  max-width:540px;max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);
+  box-shadow:0 24px 90px #0006;box-sizing:border-box;font-family:inherit;
+}
+.commercial-share-dialog::backdrop{background:rgba(12,17,22,.68)}
+.commercial-share-content{padding:22px;display:grid;gap:18px;min-width:0}
+.commercial-share-heading{display:grid;grid-template-columns:46px minmax(0,1fr) 36px;align-items:start;gap:12px}
+.commercial-share-heading h2{font-size:20px;line-height:1.25;letter-spacing:-.4px;margin:0;color:var(--text)}
+.commercial-share-heading p{margin:5px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+.commercial-share-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#087765;color:#fff}
+.commercial-share-close{width:36px;height:36px;padding:0;display:grid;place-items:center;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.commercial-share-form{display:grid;gap:14px;min-width:0}
+.commercial-share-field{display:grid;gap:7px;min-width:0}
+.commercial-share-field label{font-size:13px;font-weight:700;color:var(--text)}
+.commercial-share-field input,.commercial-share-field textarea{width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;font:inherit;font-size:14px;line-height:1.45;color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:10px;outline:none}
+.commercial-share-field textarea{resize:vertical;min-height:92px}
+.commercial-share-field :is(input,textarea):focus-visible,.commercial-share-dialog :is(button,a):focus-visible{outline:2px solid #0b9c85;outline-offset:2px}
+.commercial-share-dialog small{font-size:12px;line-height:1.45;color:var(--muted)}
+.commercial-share-label-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.commercial-share-copy{border:0;background:transparent;color:var(--text);text-decoration:underline;padding:0;font-size:12px;cursor:pointer}
+.commercial-share-copy:disabled{opacity:.5;cursor:not-allowed}
+.commercial-share-recipient{margin:0;display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--text)}
+.commercial-share-recipient svg,.commercial-share-file-state{color:#087765}
+:root[data-theme="dark"] .commercial-share-recipient svg,:root[data-theme="dark"] .commercial-share-file-state{color:#47d6b5}
+.commercial-share-file{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0}
+.commercial-share-file-icon{border-radius:10px;background:var(--surface);color:var(--text);display:grid;place-items:center;width:40px;height:43px}
+.commercial-share-file strong{display:block;font-size:13px;color:var(--text);overflow-wrap:anywhere}
+.commercial-share-file small{display:block;margin-top:4px}
+.commercial-share-instruction{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--text);font-size:12px;line-height:1.5}
+.commercial-share-instruction p{margin:5px 0 0;color:var(--muted)}
+.commercial-share-controls{display:grid;gap:8px}
+.commercial-share-controls .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 12px;white-space:normal;font-size:14px;line-height:1.3;text-align:center;font-weight:700;cursor:pointer}
+.commercial-share-controls .commercial-share-primary{background:#087765;color:#fff;border:1px solid #087765;border-radius:10px}
+.commercial-share-controls .commercial-share-primary:not(:disabled):hover{background:#065f50;border-color:#065f50}
+.commercial-share-controls .commercial-share-secondary{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px}
+.commercial-share-dialog button:disabled{opacity:.55;cursor:not-allowed}
+.commercial-share-error,.commercial-share-status{margin:0;padding:9px 11px;border-radius:9px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.commercial-share-error{background:#fff0ef;color:#922b24;border:1px solid #edb0aa}
+.commercial-share-status{background:#e5f6ed;color:#164a33;border:1px solid #aed8c0}
+:root[data-theme="dark"] .commercial-share-error{background:#381d20;color:#ffb3ad;border-color:#793d3d}
+:root[data-theme="dark"] .commercial-share-status{background:#14382d;color:#c1f4df;border-color:#315f4e}
+@media(max-width:600px){
+  .pos-sale-detail>.commercial-pdf-actions .commercial-pdf-buttons .btn.commercial-wa-trigger{flex:1 1 100%}
+  .commercial-share-dialog{width:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:16px}
+  .commercial-share-content{padding:15px;gap:14px}
+  .commercial-share-heading{grid-template-columns:40px minmax(0,1fr) 34px;gap:9px}
+  .commercial-share-icon{width:40px;height:40px}
+  .commercial-share-heading h2{font-size:18px}
+  .commercial-share-field input,.commercial-share-field textarea{font-size:16px}
+}
+@media(min-width:1260px) and (max-height:850px){.pos-v2-cart{position:static;max-height:none;overflow:visible}.pos-v2-cart-body{overflow:visible}}

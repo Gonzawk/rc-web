@@ -1,0 +1,291 @@
+/* RC Repuestos | tema compartido por el sitio público y la administración.
+   Se carga DESPUÉS de styles.css y los estilos de módulos. Las imágenes de
+   productos, las portadas y los documentos PDF conservan sus propios colores. */
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #fff;
+  --surface2: #f0f2f5;
+  --surface3: #e5e8ed;
+  --text: #191b20;
+  --muted: #555e6b;
+  --line: #d9dee5;
+  --control-line: #929ba8;
+  --primary: #ad1927;
+  --primary2: #a51620;
+  --primarySoft: #fcebed;
+  --success: #166b46;
+  --danger: #ab2332;
+  --warning: #81500e;
+  --info: #185b96;
+  --success-soft: #e4f3ea;
+  --warning-soft: #fff1d9;
+  --danger-soft: #fdebed;
+  --info-soft: #e6f0fc;
+  --focus: #a91826;
+  --theme-overlay: rgba(25, 28, 32, .38);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0f11;
+  --surface: #16181b;
+  --surface2: #1e2024;
+  --surface3: #292d33;
+  --text: #f4f5f7;
+  --muted: #b5bdc8;
+  --line: #353a42;
+  --control-line: #737e8d;
+  --primary: #ff858c;
+  --primary2: #a51620;
+  --primarySoft: #391f24;
+  --success: #83e1a9;
+  --danger: #ff9fa7;
+  --warning: #ffd38d;
+  --info: #a1ceff;
+  --success-soft: #18382a;
+  --warning-soft: #392b17;
+  --danger-soft: #391f26;
+  --info-soft: #182e47;
+  --focus: #ff858c;
+  --theme-overlay: rgba(0, 0, 0, .68);
+}
+:root {
+  /* Color de acción independiente del rojo de texto: blanco legible en ambos modos. */
+  --action: #bf1924;
+  --action-hover: #a1141e;
+  --on-action: #fff;
+  --rc-red: var(--action);
+  --rc-red2: var(--action-hover);
+  --accent: var(--primary);
+  /* Alias de los módulos antiguos, evitando sus fallback claros fijos. */
+  --border: var(--line);
+  --text-muted: var(--muted);
+  --surface-soft: var(--surface2);
+  --surface-alt: var(--surface2);
+  --surface-secondary: var(--surface2);
+  --panel: var(--surface);
+  --soft: var(--surface2);
+}
+:root body, :root[data-theme] body { background: var(--bg); color: var(--text); }
+:root .public-site, :root[data-theme] .public-site {
+  --rc-black: var(--bg);
+  --rc-dark: var(--surface);
+  --rc-panel: var(--surface);
+  --rc-panel2: var(--surface2);
+  --rc-line: var(--line);
+  --rc-border: var(--line);
+  --rc-white: var(--text);
+  --rc-muted: var(--muted);
+  --rc-soft: var(--muted);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Controles y estado de interacción: no modificar dimensiones ni flujo. */
+:root :is(input, select, textarea) { color-scheme: inherit; }
+:root :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+:root :is(input, select, textarea) { accent-color: var(--action); }
+:root :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+:root :is(input, select, textarea):disabled { cursor: not-allowed; }
+:root :is(.btn-primary, .catalog-tabs button.active, .featured-badge,
+  .nav-badge, .cart-header-button > span, .calendar-cell.today .calendar-day-number,
+  .inventory-pagination > div button.active, .purchase-pagination > span button.active) {
+  background: var(--action);
+  color: var(--on-action);
+}
+:root[data-theme] :is(.public-site .btn-primary, .inventory-pagination button.active, .purchase-pagination button.active) {
+  background: var(--action); color: var(--on-action); border-color: var(--action);
+}
+:root :is(.btn-primary, .shop-red-btn, .rc-add-btn, .shop-product button):not(:disabled):hover {
+  background: var(--action-hover); color: var(--on-action);
+}
+:root :is(.btn-primary, .btn-secondary, .rc-add-btn, .shop-product button):disabled {
+  cursor: not-allowed;
+}
+
+/* Navbar: el panel y todos sus niveles comparten la paleta, no solo los enlaces.
+   El selector explícito del tema también gana frente a las reglas mobile previas. */
+:root[data-theme] :is(.shop-utility, .shop-header, .shop-nav) {
+  background: var(--surface); color: var(--text); border-color: var(--line);
+}
+:root[data-theme] .shop-utility { background: var(--surface2); }
+:root[data-theme] .shop-utility b { color: var(--success); }
+:root[data-theme] :is(.shop-search, .shop-theme-toggle) {
+  background: var(--surface2); color: var(--text); border-color: var(--control-line);
+}
+:root[data-theme] .shop-search input { color: var(--text); }
+:root[data-theme] .shop-search input::placeholder { color: var(--muted); }
+:root[data-theme] :is(.shop-header .shop-action, .shop-header .shop-menu-btn) { color: var(--text); }
+:root[data-theme] .shop-header .shop-nav :is(a, .nav-products-button) { color: var(--text); }
+:root[data-theme] .shop-header .shop-nav :is(a:hover, a:focus-visible, .nav-products-button:hover, .nav-products-button.active) {
+  background: var(--surface2); color: var(--text);
+}
+:root[data-theme] .shop-header .shop-nav .shop-nav-inner > a.active {
+  background: var(--action); color: var(--on-action);
+}
+:root[data-theme] .shop-header :is(.product-mega-menu, .rc-mobile-product-menu, .rc-nav-brand-list) {
+  background: var(--surface); color: var(--text); border-color: var(--line); box-shadow: var(--shadow);
+}
+:root[data-theme] .shop-header :is(.mega-categories section > a, .mega-smart > a, .mega-best a, .rc-nav-brand-list a) {
+  color: var(--text); border-color: var(--line); background: transparent;
+}
+:root[data-theme] .shop-header .mega-categories section > a:first-child {
+  color: var(--text); border-color: var(--line);
+}
+:root[data-theme] .shop-header :is(.mega-smart, .mega-best) { border-color: var(--line); }
+:root[data-theme] .shop-header .mega-best small { color: var(--muted); }
+:root[data-theme] .shop-header :is(.mega-label, .mega-smart > a svg) { color: var(--primary); }
+:root[data-theme] .shop-header :is(.mega-categories section > a, .mega-smart > a, .mega-best a, .rc-nav-brand-list a):is(:hover, :focus-visible) {
+  color: var(--primary); background: var(--primarySoft); border-color: var(--primary);
+}
+:root[data-theme] .shop-header .rc-nav-brand-list a {
+  background: var(--surface2); color: var(--text); border: 1px solid var(--line);
+}
+:root[data-theme] .shop-header .rc-nav-brand-list a:is(:hover, :focus-visible) {
+  background: var(--primarySoft); color: var(--primary); border-color: var(--primary);
+}
+@media (max-width: 900px) {
+  :root[data-theme] .shop-header :is(.rc-mobile-product-menu, .rc-mobile-product-menu .product-mega-menu, .rc-nav-brand-list) { box-shadow: none; }
+  :root[data-theme] .shop-header .rc-mobile-product-menu { background: var(--surface2); }
+  :root[data-theme] .shop-header .rc-mobile-product-menu .product-mega-menu { background: transparent; }
+  :root[data-theme] .shop-header .mega-categories section > a:first-child {
+    background: var(--surface); color: var(--text); border-color: var(--line);
+  }
+}
+
+/* Inicio, catálogo y modelos. Se conserva el fondo blanco de las fotografías. */
+:root[data-theme] .public-site :is(.shop-home-v21, .home-product-section, .rc-catalog-page, .rc-detail-page, .rc-motos-page, .surface-section, .checkout-page) {
+  background: var(--bg); color: var(--text);
+}
+:root[data-theme] .public-site :is(.home-wholesale-min, .home-product-grid .shop-product, .rc-product-card, .rc-moto-card, .rc-store-sidebar, .rc-catalog-search, .rc-motos-search, .rc-motos-brand select, .rc-motos-empty) {
+  background: var(--surface); color: var(--text); border-color: var(--line);
+}
+:root[data-theme] .public-site :is(.home-section-head h2, .home-section-head a, .home-product-grid .shop-product-body h3 a, .home-wholesale-min h2, .rc-catalog-hero h1, .page-hero h1, .rc-products-area .rc-results strong, .rc-results a) { color: var(--text); }
+:root[data-theme] .public-site :is(.rc-catalog-search input, .rc-store-sidebar select, .rc-filter-mobile, .rc-detail-variants button, .rc-detail-variants.rc-color-only button) {
+  background: var(--surface2); color: var(--text); border-color: var(--control-line);
+}
+:root[data-theme] .public-site .rc-catalog-search input { background: transparent; }
+:root[data-theme] .public-site :is(.rc-filter-note, .rc-product-compat) {
+  background: var(--surface2); color: var(--text); border-color: var(--line);
+}
+:root[data-theme] .public-site :is(.rc-product-compat) { border-left-color: var(--primary); }
+:root[data-theme] .public-site :is(.rc-catalog-hero p, .page-hero p, .rc-filter-title button,
+ .rc-store-sidebar label > span, .rc-filter-note p, .rc-products-area .rc-results,
+ .rc-product-body > small, .rc-product-compat > span, .rc-product-compat small,
+ .rc-product-stock, .rc-product-price > span, .shop-product-body > small,
+ .product-compatibility, .product-price del, .rc-moto-card-body small,
+ .rc-detail-back, .rc-detail-copy > p, .rc-detail-meta b, .rc-detail-variants small,
+ .rc-detail-price span, .rc-detail-price small, .rc-wholesale-label small,
+ .product-price .rc-installment-price, .rc-product-price-line .rc-installment-price,
+ .rc-product-price .offer-old-price, .home-product-grid .offer-old-price, .offer-old-price) { color: var(--muted); }
+:root[data-theme] .public-site :is(.rc-detail-meta, .home-wholesale-min) { border-color: var(--line); }
+:root[data-theme] .public-site :is(.rc-detail-variants button.selected, .rc-detail-variants.rc-color-only button.selected) {
+  border-color: var(--primary); background: var(--primarySoft);
+}
+:root[data-theme] .public-site :is(.rc-product-price .offer-current-price, .home-product-grid .offer-current-price, .offer-current-price, .rc-wholesale-label, .rc-catalog-hero > span, .rc-catalog-search > svg, .section-kicker) { color: var(--primary); }
+:root[data-theme] .public-site :is(.rc-product-stock > span, .rc-payment-discount-note, .rc-payment-discount .rc-payment-discount-note, .rc-payment-discount-value, .rc-payment-discount-value strong, .totals-breakdown .discount-line) { color: var(--success); }
+:root[data-theme] .public-site .rc-product-stock > span.low { color: var(--warning); }
+:root[data-theme] .public-site .rc-product-stock > span.out { color: var(--danger); }
+:root[data-theme] .public-site :is(.rc-add-btn, .home-product-grid .shop-product-body button):disabled {
+  background: var(--surface3); color: var(--muted); opacity: 1;
+}
+:root[data-theme] .public-site :is(.rc-size-chip, .rc-presentation-chip) { background: var(--surface2); color: var(--text); border-color: var(--line); }
+:root[data-theme] .public-site :is(.rc-product-featured, .offer-badge, .home-product-grid .product-price .offer-badge) { background: var(--action); color: var(--on-action); }
+:root[data-theme] .public-site .stock-badge { background: #515966; color: #fff; }
+
+/* Carrito, checkout y seguimiento. */
+:root[data-theme] .public-site :is(.cart-item, .checkout-card, .empty-cart, .order-success, .checkout-main-card,
+ .checkout-order-card, .order-status-card, .tracking-result-card, .tracking-search-card) {
+  background: var(--surface); color: var(--text); border-color: var(--line);
+}
+:root[data-theme] .public-site :is(.delivery-options button, .payment-options button,
+ .review-block > div, .order-status-grid article, .advanced-rule) {
+  background: var(--surface2); color: var(--text); border-color: var(--control-line);
+}
+:root[data-theme] .public-site :is(.delivery-options button.selected, .payment-options button.selected) {
+  background: var(--primarySoft); border-color: var(--primary); color: var(--text);
+}
+:root[data-theme] .public-site :is(.checkout-form-grid input, .checkout-form-grid textarea, .checkout-card input, .checkout-card textarea, .checkout-card select) {
+  background: var(--surface); color: var(--text); border-color: var(--control-line);
+}
+:root[data-theme] .public-site :is(.checkout-back, .checkout-heading p, .checkout-step, .delivery-options span, .payment-options span, .review-block span, .checkout-mini-item, .checkout-order-card > small, .order-status-grid span, .advanced-rule small) { color: var(--muted); }
+:root[data-theme] .public-site .checkout-step { border-color: var(--line); }
+:root[data-theme] .public-site .checkout-step span { background: var(--surface3); color: var(--text); }
+:root[data-theme] .public-site :is(.checkout-step.active, .checkout-step.done) { color: var(--text); border-color: var(--primary); }
+:root[data-theme] .public-site :is(.checkout-step.active span, .checkout-step.done span) { background: var(--action); color: var(--on-action); }
+:root[data-theme] .public-site :is(.checkout-items-review > div, .checkout-order-card hr, .checkout-grand-total, .order-status-total) { border-color: var(--line); }
+:root[data-theme] .public-site :is(.payment-demo-note, .cart-payment-hint, .mp-demo-box) { background: var(--success-soft); color: var(--success); border-color: var(--line); }
+:root[data-theme] .public-site :is(.delivery-options small, .checkout-discount, .cart-payment-hint strong, .mp-demo-box p, .payment-state.approved) { color: var(--success); }
+:root[data-theme] .public-site .payment-state.pending { color: var(--warning); }
+:root[data-theme] .public-site .payment-state.rejected { color: var(--danger); }
+:root[data-theme] .public-site .tracking-step.done .tracking-step-dot { background: #207348; border-color: #207348; color: #fff; }
+
+/* Footer y notificaciones flotantes adaptados al tema; portadas y banners intactos. */
+:root[data-theme] .public-site .shop-footer { background: var(--surface); color: var(--text); border-color: var(--line); }
+:root[data-theme] .public-site :is(.shop-footer-brand p, .shop-footer-grid a, .shop-footer-grid span, .shop-footer-bottom span, .shop-footer-bottom b) { color: var(--muted); }
+:root[data-theme] .public-site :is(.shop-socials svg, .footer-wa, .shop-footer-bottom) { border-color: var(--line); }
+:root[data-theme] .public-site .shop-footer-grid a:hover { color: var(--primary); }
+:root[data-theme] .public-site .rc-mobile-cart-toast { background: var(--surface); color: var(--text); border-color: var(--line); }
+:root[data-theme] .public-site .rc-mobile-cart-toast > button { color: var(--text); }
+:root .rc-floating-cart:focus-visible { outline-color: var(--focus); }
+:root .shop-floating-wa { background: #087765; color: #fff; }
+
+/* Administración: tablas, menú, formularios, edición de imágenes y estados operativos. */
+:root[data-theme] :is(.admin-shell, .admin-main, .admin-content) { background: var(--bg); color: var(--text); }
+:root[data-theme] :is(.admin-sidebar, .admin-mobile-header, .theme-admin-btn) { background: var(--surface); color: var(--text); border-color: var(--line); }
+:root[data-theme] :is(.admin-brand small, .admin-sidebar .admin-nav-group > small, .admin-sidebar nav a, .admin-sidebar nav a svg, .logout-button) { color: var(--muted); }
+:root[data-theme] :is(.admin-sidebar nav a.active, .admin-sidebar nav a:hover) { background: var(--surface2); color: var(--text); }
+:root[data-theme] :is(.admin-sidebar nav a.active svg, .admin-sidebar nav a:hover svg, .sidebar-close) { color: var(--text); }
+:root[data-theme] .logout-button { background: var(--surface2); border-color: var(--line); }
+:root[data-theme] .admin-overlay, :root[data-theme] .modal-backdrop { background: var(--theme-overlay); }
+:root[data-theme] :is(.admin-table th, .orders-table-v12 th, .movement-table-v18 th) { background: var(--surface2); color: var(--muted); border-color: var(--line); }
+:root[data-theme] :is(.admin-table tbody tr:hover, .orders-table-v12 tbody tr:hover, .movement-table-v18 tbody tr:hover) { background: var(--surface2); }
+:root[data-theme] :is(.admin-panel input, .admin-panel textarea, .admin-panel select, .modal input, .modal textarea, .modal select, .rcpe-modal input, .rcpe-modal select, .rcpe-modal textarea) {
+  color: var(--text); border-color: var(--control-line);
+}
+:root[data-theme] :is(.cloud-image-card, .compatibility-box) { background: var(--surface2); color: var(--text); border-color: var(--line); }
+:root[data-theme] :is(.moto-admin-card, .moto-modal, .moto-picker-modal, .moto-compat-choice, .moto-picker-search, .rcpe-image) { background: var(--surface); color: var(--text); border-color: var(--line); }
+:root[data-theme] .rcpe-image.has-image { background: #fff; }
+:root[data-theme] .moto-compat-choice.active { background: var(--primarySoft); border-color: var(--primary); color: var(--text); }
+:root[data-theme] :is(.moto-error, .moto-compat-error, .tone-danger, .form-error) { color: var(--danger); }
+:root[data-theme] :is(.tone-success, .rcpe-image-state, .rcv-upload-ready) { color: var(--success); }
+:root[data-theme] :is(.tone-warning, .stock-low, .rcpe-image-warning, .dashboard-warning > svg, .warning-card svg) { color: var(--warning); }
+:root[data-theme] :is(.status.pending, .time-slot.pending, .payment-pending, .payment-pending_at_store,
+ .payment-awaiting_transfer, .order-pending, .order-preparing, .order-ready, .order-received,
+ .order-awaiting_payment, .notice-warning-v12) { background: var(--warning-soft); color: var(--warning); }
+:root[data-theme] :is(.order-pending_shipment, .order-shipped) { background: var(--info-soft); color: var(--info); }
+:root[data-theme] :is(.order-ready_for_pickup, .order-confirmed, .order-completed, .order-delivered,
+ .payment-approved, .status.active, .status.confirmed, .status-pill.success, .movement-badge-v18.in) { background: var(--success-soft); color: var(--success); }
+:root[data-theme] :is(.order-cancelled, .payment-rejected, .status.inactive, .status.blocked, .movement-badge-v18.out) { background: var(--danger-soft); color: var(--danger); }
+
+/* Las placas de imágenes tienen un fondo propio, independiente del tema. */
+:root[data-theme] .public-site {
+  --rc-red: var(--action);
+  --rc-red2: var(--action-hover);
+}
+:root[data-theme] .public-site :is(.rc-moto-image, .rc-detail-image) { color: #555e6b; }
+:root[data-theme] .public-site .rc-detail-image:not(:has(img)) { background: var(--surface2); color: var(--muted); }
+:root[data-theme] .public-site .rc-floating-cart { background: var(--action); }
+:root[data-theme] .public-site .rc-mobile-cart-toast > a { background: var(--action); }
+:root[data-theme] .public-site .rc-detail-price del { color: var(--muted); }
+:root[data-theme] .public-site .rc-product-price .regular-current-price,
+:root[data-theme] .public-site .home-product-grid .regular-current-price { color: var(--text); }
+
+/* Evita fotogramas de bajo contraste al invertir el tema con un menú abierto.
+   Las animaciones de posición, sombra e iconos continúan funcionando. */
+:root .public-site :is(.rc-product-card, .shop-cat-card, .rc-offer-card),
+:root .public-site a { transition-property: transform, box-shadow; }
+/* Carrusel de logos: conservar el estilo y la transición originales de la portada. */
+:root .public-site .home-brand-strip .brand-logo-tile { transition: .2s ease; }
+:root[data-theme] .public-site .home-wholesale-min small { color: var(--primary); }
+
+/* Los botones rojos conservan contraste también en tamaños pequeños. */
+:root[data-theme] .public-site :is(.rc-add-btn, .shop-red-btn, .home-product-grid .shop-product-body button, .shop-search button, .shop-cart-wrap b):not(:disabled) {
+  background: var(--action); color: var(--on-action);
+}
+:root[data-theme] .public-site :is(.rc-add-btn, .shop-red-btn, .home-product-grid .shop-product-body button, .shop-search button):not(:disabled):hover {
+  background: var(--action-hover); color: var(--on-action);
+}
